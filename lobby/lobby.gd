@@ -90,6 +90,7 @@ func start_round() -> void:
 func stop_game() -> void:
 	_alive_players.clear()
 	_start_game.visible = _players_count >= 2
+	stop_status.rpc()
 	clear_board.rpc()
 
 
@@ -151,3 +152,8 @@ func reset_board(board_size: int) -> void:
 func clear_board() -> void:
 	for child in _doors.get_children():
 		_doors.remove_child(child)
+
+
+@rpc('authority', 'call_local', 'reliable')
+func stop_status() -> void:
+	_status.text = "Status: WAITING"
