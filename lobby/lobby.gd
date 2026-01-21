@@ -22,14 +22,14 @@ func _ready() -> void:
 		multiplayer.peer_connected.connect(
 			func (id: int) -> void:
 				_players_count += 1
-				_start_game.visible = _players_count >= 2
+				_start_game.visible = _alive_players.size() == 0 && _players_count >= 2
 				add_player.rpc(id)
 				get_older.rpc_id(id)
 		)
 		multiplayer.peer_disconnected.connect(
 			func (id: int) -> void:
 				_players_count -= 1
-				_start_game.visible = _players_count >= 2
+				_start_game.visible = _alive_players.size() == 0 && _players_count >= 2
 				rm_player.rpc(id)
 				if _alive_players.has(id): stop_game()
 		)
