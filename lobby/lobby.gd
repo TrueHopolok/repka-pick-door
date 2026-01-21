@@ -11,6 +11,7 @@ const MAINMENU_SCENE_PATH: String = 'res://main_menu/main_menu.tscn'
 @onready var _doors: GridContainer = $Doors
 @onready var _elim_label: Label = $Elim
 @onready var _winner_label: Label = $Winner
+@onready var _status: Label = $Status
 var _alive_players: Dictionary = {} # id: is_ready
 var _players_count: int = 1
 
@@ -95,11 +96,19 @@ func stop_game() -> void:
 @rpc('authority', 'call_local', 'reliable')
 func eliminated(id: int, reset: bool = false) -> void:
 	_elim_label.text = "Last eliminated: ???" if reset else "Last eliminated: %d" % id 
+	if reset:
+		_status.text = "Status: PLAYING"
+	elif id == multiplayer.get_unique_id():
+		_status.text = "Status: ELIMINATED"
 
 
 @rpc('authority', 'call_local', 'reliable')
 func winner(id: int, reset: bool = false) -> void:
 	_winner_label.text = "Last winner: ???" if reset else "Last winner: %d" % id 
+	if reset:
+		_status.text = "Status: PLAYING"
+	elif id == multiplayer.get_unique_id():
+		_status.text = "Status: WINNER"
 
 
 @rpc('any_peer', 'call_local', 'reliable')

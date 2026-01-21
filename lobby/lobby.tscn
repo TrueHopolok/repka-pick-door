@@ -73,6 +73,14 @@ offset_right = 409.0
 offset_bottom = 87.0
 text = "Last eliminated: ???"
 
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 16.0
+offset_right = 409.0
+offset_bottom = 39.0
+text = "Status: WAITING"
+
 [node name="Winner" type="Label" parent="."]
 layout_mode = 0
 offset_left = 256.0
