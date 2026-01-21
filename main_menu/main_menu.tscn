@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4j1dybkm5qkb"]
+
+[ext_resource type="Script" uid="uid://d062kmjehwqdv" path="res://main_menu/main_menu.gd" id="1_oa53l"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oa53l")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 204.0
+offset_right = 765.0
+offset_bottom = 451.0
+
+[node name="Join" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "JOIN"
+metadata/_edit_lock_ = true
+
+[node name="Host" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "HOST"
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "IP address and port:"
+
+[node name="IP" type="LineEdit" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1:5555"
+
+[node name="Error" type="Label" parent="VBoxContainer"]
+modulate = Color(1, 0, 0, 0)
+layout_mode = 2
+text = "Connection error!"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
